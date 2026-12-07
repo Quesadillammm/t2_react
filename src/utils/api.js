@@ -1,23 +1,32 @@
-export const productosData = [
-  {
-    id: 1,
-    titulo: 'Desarrollo Frontend con React',
-    descripcion: 'Interfaces dinámicas y modulares utilizando componentes reutilizables y Hooks.',
-    categoria: 'Desarrollo Web',
-    icono: 'bi-code-slash',
-  },
-  {
-    id: 2,
-    titulo: 'Diseño Responsivo con Bootstrap 5',
-    descripcion: 'Adaptabilidad total en dispositivos móviles, tabletas y pantallas de escritorio.',
-    categoria: 'UI / UX',
-    icono: 'bi-phone',
-  },
-  {
-    id: 3,
-    titulo: 'Optimización SEO y Accesibilidad',
-    descripcion: 'Cumplimiento estricto de estándares web auditados con Google Lighthouse al 100%.',
-    categoria: 'Rendimiento',
-    icono: 'bi-speedometer2',
-  },
-];
+const API_PRODUCTOS = 'https://dummyjson.com/products?limit=12';
+
+export async function fetchProductos({ signal } = {}) {
+  const senal = signal
+    ? AbortSignal.any([signal, AbortSignal.timeout(12000)])
+    : AbortSignal.timeout(12000);
+
+  try {
+    const respuesta = await fetch(API_PRODUCTOS, {
+      signal: senal,
+      headers: { Accept: 'application/json' },
+    });
+
+    if (!respuesta.ok) {
+      throw new Error(`La API respondió con el código HTTP ${respuesta.status}.`);
+    }
+
+    const datos = await respuesta.json();
+
+    if (!datos || !Array.isArray(datos.products)) {
+      throw new Error('La API devolvió una respuesta con un formato inesperado.');
+    }
+
+    return datos.products;
+  } catch (error) {
+    if (error.name === 'TimeoutError') {
+      throw new Error('La API tardó demasiado en responder. Intenta de nuevo.');
+    }
+
+    throw error;
+  }
+}
