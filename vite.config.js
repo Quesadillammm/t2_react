@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite';
+﻿import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
@@ -12,7 +12,7 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'robots.txt', 'product-placeholder.svg', 'icons/*.png'],
       manifest: {
-        name: 'Proyecto React — SENA ADSO',
+        name: 'Proyecto React – SENA ADSO',
         short_name: 'React Project',
         description:
           'Aplicación React con props, formularios validados, consumo de API y funcionamiento offline.',
@@ -50,24 +50,24 @@ export default defineConfig({
         navigateFallback: `${base}index.html`,
         runtimeCaching: [
           {
-            urlPattern: /^https:\/\/dummyjson\.com\/products.*/i,
+            urlPattern: /^https:\/\/rickandmortyapi\.com\/api\/.*/i,
             handler: 'NetworkFirst',
             options: {
-              cacheName: 'api-productos',
+              cacheName: 'api-rickandmorty',
               networkTimeoutSeconds: 5,
               expiration: {
-                maxEntries: 20,
+                maxEntries: 50,
                 maxAgeSeconds: 60 * 60 * 24,
               },
             },
           },
           {
-            urlPattern: /^https:\/\/cdn\.dummyjson\.com\/.*/i,
+            urlPattern: /^https:\/\/rickandmortyapi\.com\/api\/character\/avatar\/.*/i,
             handler: 'CacheFirst',
             options: {
-              cacheName: 'imagenes-productos',
+              cacheName: 'imagenes-rickandmorty',
               expiration: {
-                maxEntries: 60,
+                maxEntries: 100,
                 maxAgeSeconds: 60 * 60 * 24 * 30,
               },
             },

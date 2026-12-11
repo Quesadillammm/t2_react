@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
-import { fetchProductos } from '../../../utils/api';
+﻿import { useEffect, useState } from 'react';
+import { fetchPersonajes } from '../../../utils/api';
 import { ProductCard } from '../components/ProductCard';
 
 export function Products() {
-  const [productos, setProductos] = useState([]);
+  const [personajes, setPersonajes] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState('');
   const [busqueda, setBusqueda] = useState('');
@@ -13,14 +13,14 @@ export function Products() {
     const controlador = new AbortController();
     let activo = true;
 
-    const cargarProductos = async () => {
+    const cargarPersonajes = async () => {
       setCargando(true);
       setError('');
 
       try {
-        const datos = await fetchProductos({ signal: controlador.signal });
+        const datos = await fetchPersonajes({ signal: controlador.signal });
         if (activo) {
-          setProductos(datos);
+          setPersonajes(datos);
         }
       } catch (err) {
         if (activo && err.name !== 'AbortError') {
@@ -33,7 +33,7 @@ export function Products() {
       }
     };
 
-    cargarProductos();
+    cargarPersonajes();
 
     return () => {
       activo = false;
@@ -42,42 +42,42 @@ export function Products() {
   }, [intento]);
 
   const termino = busqueda.trim().toLowerCase();
-  const productosFiltrados = termino
-    ? productos.filter((producto) =>
-        `${producto.title} ${producto.category} ${producto.brand ?? ''}`
+  const personajesFiltrados = termino
+    ? personajes.filter((p) =>
+        `${p.name} ${p.species} ${p.status} ${p.origin?.name ?? ''}`
           .toLowerCase()
           .includes(termino)
       )
-    : productos;
+    : personajes;
 
   return (
     <section className="container py-5">
       <div className="row align-items-end g-3 mb-4">
         <div className="col-lg-8">
           <span className="badge text-bg-primary mb-2">Consumo de API</span>
-          <h1 className="fw-bold mb-2">Catálogo de productos</h1>
+          <h1 className="fw-bold mb-2">Personajes de Rick and Morty</h1>
           <p className="text-secondary mb-0">
             Datos obtenidos en tiempo real desde{' '}
-            <a href="https://dummyjson.com/docs/products" target="_blank" rel="noreferrer">
-              DummyJSON
+            <a href="https://rickandmortyapi.com/" target="_blank" rel="noreferrer">
+              The Rick and Morty API
             </a>{' '}
             con <code>fetch</code>, cancelación de peticiones y manejo de estados de carga y
             error.
           </p>
         </div>
         <div className="col-lg-4">
-          <label htmlFor="buscar-producto" className="form-label fw-semibold">
-            Buscar producto
+          <label htmlFor="buscar-personaje" className="form-label fw-semibold">
+            Buscar personaje
           </label>
           <div className="input-group">
             <span className="input-group-text" id="buscar-addon">
               <i className="bi bi-search" aria-hidden="true"></i>
             </span>
             <input
-              id="buscar-producto"
+              id="buscar-personaje"
               type="search"
               className="form-control"
-              placeholder="Nombre o categoría..."
+              placeholder="Nombre, especie o estado..."
               value={busqueda}
               onChange={(evento) => setBusqueda(evento.target.value)}
               aria-describedby="buscar-addon"
@@ -89,7 +89,7 @@ export function Products() {
       {cargando && (
         <div className="text-center py-5" role="status" aria-live="polite">
           <div className="spinner-border text-primary" aria-hidden="true"></div>
-          <p className="mt-3 mb-0 text-secondary">Cargando productos...</p>
+          <p className="mt-3 mb-0 text-secondary">Cargando personajes...</p>
         </div>
       )}
 
@@ -99,7 +99,7 @@ export function Products() {
           role="alert"
         >
           <div>
-            <strong>No se pudo cargar el catálogo.</strong>
+            <strong>No se pudo cargar la lista.</strong>
             <br />
             {error}
           </div>
@@ -117,18 +117,18 @@ export function Products() {
       {!cargando && !error && (
         <>
           <p className="text-secondary small mb-3" aria-live="polite">
-            {productosFiltrados.length} de {productos.length} productos
+            {personajesFiltrados.length} de {personajes.length} personajes
           </p>
 
-          {productosFiltrados.length === 0 ? (
+          {personajesFiltrados.length === 0 ? (
             <div className="alert alert-info" role="status">
-              No hay productos que coincidan con <strong>“{busqueda}”</strong>.
+              No hay personajes que coincidan con <strong>"{busqueda}"</strong>.
             </div>
           ) : (
             <div className="row g-4">
-              {productosFiltrados.map((producto) => (
-                <div className="col-sm-6 col-lg-4" key={producto.id}>
-                  <ProductCard producto={producto} />
+              {personajesFiltrados.map((personaje) => (
+                <div className="col-sm-6 col-lg-4" key={personaje.id}>
+                  <ProductCard producto={personaje} />
                 </div>
               ))}
             </div>

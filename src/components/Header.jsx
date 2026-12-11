@@ -1,12 +1,13 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 
 const enlaces = [
   { to: '/', label: 'Inicio', end: true },
   { to: '/articles', label: 'Artículos' },
-  { to: '/products', label: 'Productos' },
+  { to: '/products', label: 'Personajes' },
   { to: '/props', label: 'Props' },
   { to: '/contact', label: 'Contacto' },
+  { to: '/login', label: 'Iniciar sesión' },
 ];
 
 export function Header() {

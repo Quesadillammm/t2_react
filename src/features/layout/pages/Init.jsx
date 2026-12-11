@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+﻿import { Link } from 'react-router-dom';
 import { InstallPwaButton } from '../../../components/InstallPwaButton';
 
 const caracteristicas = [
@@ -7,21 +7,21 @@ const caracteristicas = [
     icono: 'bi-diagram-3',
     titulo: 'Ejercicio de props',
     descripcion:
-      'Comunicación padre → hijo con props, valores por defecto, PropTypes y callbacks.',
+      'Comunicación padre → hijo con props, valores por defecto y composición de componentes.',
   },
   {
     to: '/contact',
     icono: 'bi-ui-checks',
     titulo: 'Formularios controlados',
     descripcion:
-      'Validación en tiempo real, mensajes accesibles y estados de envío con React Hooks.',
+      'Validación en tiempo real, mensajes accesibles y formularios de contacto, login, registro y recuperación.',
   },
   {
     to: '/products',
     icono: 'bi-cloud-arrow-down',
     titulo: 'Consumo de API',
     descripcion:
-      'fetch con AbortController, estados de carga, error, reintento y búsqueda de productos.',
+      'fetch a la API de Rick and Morty con AbortController, estados de carga, error y reintento.',
   },
   {
     to: '/articles',
@@ -46,14 +46,14 @@ export function Init() {
               <p className="lead text-secondary mb-4">
                 Aplicación modular construida con Vite, React Router y Bootstrap 5. Incluye
                 ejemplos funcionales de comunicación entre componentes, formularios validados,
-                consumo de una API pública y funcionamiento offline.
+                consumo de la API de Rick and Morty y funcionamiento offline.
               </p>
               <div className="d-flex flex-wrap gap-3">
                 <Link to="/products" className="btn btn-primary btn-lg px-4">
-                  Explorar API
+                  Ver personajes
                 </Link>
-                <Link to="/contact" className="btn btn-outline-dark btn-lg px-4">
-                  Probar formulario
+                <Link to="/login" className="btn btn-outline-dark btn-lg px-4">
+                  Iniciar sesión
                 </Link>
                 <InstallPwaButton />
               </div>
@@ -65,9 +65,9 @@ export function Init() {
                   <ul className="list-unstyled mb-0">
                     {[
                       'Rutas con React Router (HashRouter)',
-                      'Props y PropTypes documentados',
-                      'Formulario con validación accesible',
-                      'API pública con manejo de errores',
+                      'Props y composición de componentes',
+                      'Formularios: contacto, login, registro y recuperación',
+                      'API de Rick and Morty con manejo de errores',
                       'PWA instalable con soporte offline',
                       'Diseño responsivo y accesible',
                     ].map((item) => (

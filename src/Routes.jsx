@@ -1,4 +1,4 @@
-import { HashRouter, Route, Routes } from 'react-router-dom';
+﻿import { HashRouter, Route, Routes } from 'react-router-dom';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { ScrollToTop } from './components/ScrollToTop';
@@ -8,6 +8,9 @@ import { NotFound } from './features/layout/pages/NotFound';
 import { Products } from './features/products/pages/Products';
 import { PropsDemo } from './features/props/pages/PropsDemo';
 import { Contact } from './features/forms/pages/Contact';
+import { Login } from './features/auth/pages/Login';
+import { Register } from './features/auth/pages/Register';
+import { ForgotPassword } from './features/auth/pages/ForgotPassword';
 
 export function AppRoutes() {
   return (
@@ -25,6 +28,9 @@ export function AppRoutes() {
             <Route path="/products" element={<Products />} />
             <Route path="/props" element={<PropsDemo />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/registro" element={<Register />} />
+            <Route path="/recuperar" element={<ForgotPassword />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>

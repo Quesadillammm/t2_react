@@ -1,12 +1,12 @@
-const API_PRODUCTOS = 'https://dummyjson.com/products?limit=12';
+﻿const API_PERSONAJES = 'https://rickandmortyapi.com/api/character';
 
-export async function fetchProductos({ signal } = {}) {
+export async function fetchPersonajes({ signal } = {}) {
   const senal = signal
     ? AbortSignal.any([signal, AbortSignal.timeout(12000)])
     : AbortSignal.timeout(12000);
 
   try {
-    const respuesta = await fetch(API_PRODUCTOS, {
+    const respuesta = await fetch(API_PERSONAJES, {
       signal: senal,
       headers: { Accept: 'application/json' },
     });
@@ -17,11 +17,11 @@ export async function fetchProductos({ signal } = {}) {
 
     const datos = await respuesta.json();
 
-    if (!datos || !Array.isArray(datos.products)) {
+    if (!datos || !Array.isArray(datos.results)) {
       throw new Error('La API devolvió una respuesta con un formato inesperado.');
     }
 
-    return datos.products;
+    return datos.results;
   } catch (error) {
     if (error.name === 'TimeoutError') {
       throw new Error('La API tardó demasiado en responder. Intenta de nuevo.');
@@ -30,3 +30,6 @@ export async function fetchProductos({ signal } = {}) {
     throw error;
   }
 }
+
+// Alias para compatibilidad con importaciones existentes.
+export const fetchProductos = fetchPersonajes;
